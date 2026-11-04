@@ -11,7 +11,7 @@ const headers = {
 };
 
 async function getJson(url) {
-  const response = await fetch(url, { headers });
+  const response = await fetch(url, { headers, signal: AbortSignal.timeout(30000) });
   if (!response.ok) throw new Error(`${response.status} ${response.statusText}: ${url}`);
   return response.json();
 }
@@ -37,6 +37,17 @@ function yearOf(message) {
     ?? '');
 }
 
+function publicationDate(message) {
+  const parts = message.published?.['date-parts']?.[0]
+    ?? message['published-print']?.['date-parts']?.[0]
+    ?? message['published-online']?.['date-parts']?.[0];
+  return parts ? [parts[0], String(parts[1] ?? 1).padStart(2, '0'), String(parts[2] ?? 1).padStart(2, '0')].join('-') : null;
+}
+
+function plainText(value) {
+  return value.replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+}
+
 function authorName(author) {
   const authorOrcid = String(author.ORCID ?? '').toUpperCase();
   if (authorOrcid.includes(ORCID)) return 'Jingchuan Chen';
@@ -48,31 +59,22 @@ function excludedDoi(doi) {
   return doi.endsWith('-supplement') || doi.includes('/egusphere-egu');
 }
 
-function titleTokens(title) {
-  return new Set(title.toLowerCase().replace(/[^a-z0-9]+/g, ' ').split(' ').filter((word) => word.length > 2 && word !== 'the'));
-}
-
-function titleSimilarity(a, b) {
-  const left = titleTokens(a);
-  const right = titleTokens(b);
-  const shared = [...left].filter((word) => right.has(word)).length;
-  return shared / Math.max(left.size, right.size, 1);
-}
-
-function recordQuality(paper) {
-  const discussionDoi = /\/(egusphere|acp)-20\d{2}-/.test(paper.doi);
-  return (paper.journal ? 2 : 0) + (discussionDoi ? 0 : 2);
-}
-
 async function crossrefRecord(doi, existing) {
   try {
     const payload = await getJson(`https://api.crossref.org/works/${encodeURIComponent(doi)}`);
     const message = payload.message;
+    // Crossref types distinguish journal articles from abstracts and posted preprints.
+    if (message.type !== 'journal-article') return null;
     const authors = (message.author ?? []).map(authorName).filter(Boolean);
+    if (!existing && !authors.includes('Jingchuan Chen')) {
+      console.warn(`Skipping record without a matching author: ${doi}`);
+      return null;
+    }
     return {
       year: yearOf(message) || existing?.year || '',
-      title: message.title?.[0] || existing?.title || doi,
-      journal: message['container-title']?.[0] || existing?.journal || '',
+      publicationDate: publicationDate(message) || existing?.publicationDate || `${existing?.year ?? yearOf(message)}-01-01`,
+      title: plainText(message.title?.[0] || existing?.title || doi),
+      journal: plainText(message['container-title']?.[0] || existing?.journal || ''),
       doi,
       authors: authors.some((name) => name === 'Jingchuan Chen') ? authors : (existing?.authors ?? authors),
     };
@@ -88,6 +90,7 @@ async function crossrefRecord(doi, existing) {
 
 const current = JSON.parse(await readFile(dataPath, 'utf8'));
 const existingByDoi = new Map(current.all.filter((paper) => !excludedDoi(paper.doi.toLowerCase())).map((paper) => [paper.doi.toLowerCase(), paper]));
+const underReviewDois = new Set((current.underReview ?? []).map((paper) => paper.doi.toLowerCase()));
 const orcid = await getJson(`https://pub.orcid.org/v3.0/${ORCID}/works`);
 const dois = orcidDois(orcid);
 
@@ -96,18 +99,14 @@ for (const doi of existingByDoi.keys()) dois.add(doi);
 
 const all = [];
 for (const doi of dois) {
-  if (excludedDoi(doi)) continue;
+  if (excludedDoi(doi) || underReviewDois.has(doi)) continue;
   const paper = await crossrefRecord(doi, existingByDoi.get(doi));
   if (paper) all.push(paper);
 }
 
-const deduplicated = [];
-for (const paper of all) {
-  const matchIndex = deduplicated.findIndex((candidate) => titleSimilarity(candidate.title, paper.title) >= 0.82);
-  if (matchIndex < 0) deduplicated.push(paper);
-  else if (recordQuality(paper) > recordQuality(deduplicated[matchIndex])) deduplicated[matchIndex] = paper;
-}
+// DOI normalization removes duplicates without merging distinct papers with similar titles.
+const deduplicated = [...new Map(all.map((paper) => [paper.doi.toLowerCase(), paper])).values()];
 
-deduplicated.sort((a, b) => Number(b.year) - Number(a.year) || a.title.localeCompare(b.title));
-await writeFile(dataPath, `${JSON.stringify({ selected: current.selected, all: deduplicated }, null, 2)}\n`, 'utf8');
+deduplicated.sort((a, b) => (b.publicationDate ?? `${b.year}-01-01`).localeCompare(a.publicationDate ?? `${a.year}-01-01`) || a.title.localeCompare(b.title));
+await writeFile(dataPath, `${JSON.stringify({ ...current, all: deduplicated, updatedAt: new Date().toISOString().slice(0, 10) }, null, 2)}\n`, 'utf8');
 console.log(`Updated ${deduplicated.length} publication records from ORCID and Crossref.`);

@@ -54,15 +54,29 @@ const research = [
   },
 ];
 
-const papers = publicationData.selected;
+const papers = publicationData.selected.map((paper) => ({ ...paper, authors: [...publicationData.all, ...publicationData.underReview].find((record) => paper.link === `https://doi.org/${record.doi}`)?.authors ?? [] }));
 const fullPublications = publicationData.all;
+const underReview = publicationData.underReview;
+const publicationYears = fullPublications.map((paper) => Number(paper.year));
+const updatedMonth = new Date(`${publicationData.updatedAt}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const news = [...newsData].sort((a, b) => b.date.localeCompare(a.date));
+
+function NewsItem({ item, zh }: { item: typeof news[number]; zh: boolean }) {
+  return <details className="news-entry">
+    <summary><time dateTime={item.date}>{item.displayDate}</time><span>{zh ? item.zh : item.en}</span><span className="news-expand" aria-hidden="true">+</span></summary>
+    <div className="news-detail">
+      <p>{zh ? item.detailZh : item.detailEn}</p>
+      {item.image && <img src={item.image} alt={zh ? item.imageAltZh : item.imageAltEn} loading="lazy" />}
+      {item.link && <a className="text-link" href={item.link} target="_blank" rel="noreferrer">{zh ? '查看相关内容' : 'View related update'} <ArrowUpRight size={16} /></a>}
+    </div>
+  </details>;
+}
 
 export default function Home() {
   const [language, setLanguage] = useState<Lang>('en');
   const zh = language === 'zh';
-  const latestNews = news.slice(0, 5);
-  const earlierNews = news.slice(5);
+  const latestNews = news.slice(0, 6);
+  const earlierNews = news.slice(6);
 
   useEffect(() => {
     document.documentElement.lang = zh ? 'zh-CN' : 'en';
@@ -108,7 +122,7 @@ export default function Home() {
           </div>
         </div>
         <div className="hero-portrait">
-          <div className="portrait-frame"><img src="/jingchuan-chen-hd.jpg" alt="Portrait of Jingchuan Chen" /></div>
+          <div className="portrait-frame"><img src="/jingchuan-chen-hd.jpg" alt="Portrait of Jingchuan Chen" /><p className="photo-note">JINGCHUAN CHEN, Ph.D.</p></div>
           <p className="affiliation">{zh ? <><span>博士后研究员</span><span>大气科学系</span><strong>德州农工大学</strong></> : <><span>Postdoctoral Research Associate</span><span>Department of Atmospheric Sciences</span><strong>Texas A&amp;M University</strong></>}</p>
         </div>
       </section>
@@ -143,42 +157,54 @@ export default function Home() {
       </section>
 
       <section id="publications" className="publications">
-        <div className="section-heading light"><p className="eyebrow">{zh ? '精选论文' : 'Selected publications'}</p><div><h2>{zh ? '研究历程，见于论文。' : 'The research journey, in print.'}</h2><p>{zh ? '以下突出第一作者与当前主导工作；可在下方展开完整列表。' : 'Highlighting first-author and current lead work. Expand the complete list below.'}</p></div></div>
+        <div className="section-heading light"><p className="eyebrow">{zh ? '论文成果' : 'Publications'}</p><div><h2>{zh ? '研究历程，见于论文。' : 'The research journey, in print.'}</h2><p>{zh ? '突出第一作者与当前主导工作；完整作者及论文列表见下方。' : 'Highlighting first-author and current lead work. Full author lists in the complete record below.'}</p></div></div>
+        <div className="publication-stats" aria-label={zh ? '论文统计' : 'Publication statistics'}>
+          <div><strong>{fullPublications.length}</strong><span>{zh ? '期刊论文' : 'Journal articles'}</span></div>
+          <div><strong>{Math.min(...publicationYears)} {zh ? '至' : 'to'} {Math.max(...publicationYears)}</strong><span>{zh ? '发表年份' : 'Publication years'}</span></div>
+          <div><strong>{String(underReview.length).padStart(2, '0')}</strong><span>{zh ? '在审稿件' : 'Manuscripts under review'}</span></div>
+        </div>
+        <h3 className="publication-label">{zh ? '精选论文与主导工作' : 'Selected publications & lead work'}</h3>
         <div className="paper-list">
           {papers.map((paper) => (
             <a className="paper" href={paper.link} target="_blank" rel="noreferrer" key={paper.title}>
               <div><span>{paper.year}</span><small>{paper.type}</small></div>
-              <div><h3>{paper.title}</h3><p><b>J. Chen</b>{paper.authorsRest}</p><strong>{paper.journal}</strong></div>
+              <div><h3>{paper.title}</h3><p>{paper.authors.map((author, index) => <span className="selected-author" key={author}>{author === 'Jingchuan Chen' ? <b>{author}</b> : author}{index < paper.authors.length - 1 ? '; ' : ''}</span>)}</p><strong>{paper.journal}</strong></div>
               <ArrowUpRight aria-hidden="true" />
             </a>
           ))}
         </div>
+        <details className="all-publications under-review" id="under-review">
+          <summary>{zh ? '在审稿件' : 'Manuscripts under review'} ({underReview.length}) <span>+</span></summary>
+          <p className="publication-note">{zh ? '以下稿件正在审稿，不计入期刊论文总数。' : 'These manuscripts are under review and are not included in the journal article count.'}</p>
+          <div className="full-paper-list">{underReview.map((paper) => <a href={`https://doi.org/${paper.doi}`} target="_blank" rel="noreferrer" key={paper.doi}><span>{paper.year}</span><div><b>{paper.title}</b><p className="full-authors">{paper.authors.map((author, index) => <span key={author}>{author === 'Jingchuan Chen' ? <strong>{author}</strong> : author}{index < paper.authors.length - 1 ? '; ' : ''}</span>)}</p><small>{paper.status} · {paper.journal}</small></div><ArrowUpRight size={15} /></a>)}</div>
+        </details>
         <div className="publication-actions">
           <details className="all-publications">
-            <summary>{zh ? '发表论文完整列表' : 'Complete publication list'} <span>+</span></summary>
+            <summary>{zh ? '发表论文完整列表' : 'Complete publication list'} ({fullPublications.length}) <span>+</span></summary>
             <div className="full-paper-list">
-              {fullPublications.map((paper) => (
+              {fullPublications.map((paper, paperIndex) => (
                 <a href={`https://doi.org/${paper.doi}`} target="_blank" rel="noreferrer" key={paper.doi}>
-                  <span>{paper.year}</span><div><b>{paper.title}</b><p className="full-authors">{paper.authors.map((author, index) => <span key={`${paper.doi}-${author}`}>{author === 'Jingchuan Chen' ? <strong>{author}</strong> : author}{index < paper.authors.length - 1 ? '; ' : ''}</span>)}</p><small>{paper.journal}</small></div><ArrowUpRight size={15} />
+                  <span className="paper-number">{String(fullPublications.length - paperIndex).padStart(2, '0')}<small>{paper.year}</small></span><div><b>{paper.title}</b><p className="full-authors">{paper.authors.map((author, index) => <span key={`${paper.doi}-${author}`}>{author === 'Jingchuan Chen' ? <strong>{author}</strong> : author}{index < paper.authors.length - 1 ? '; ' : ''}</span>)}</p><small>{paper.journal}</small></div><ArrowUpRight size={15} />
                 </a>
               ))}
             </div>
           </details>
           <a className="text-link" href="https://scholar.google.com/citations?hl=en&user=BCubDWQAAAAJ&view_op=list_works&sortby=pubdate" target="_blank" rel="noreferrer">{zh ? '在 Google Scholar 查看全部成果' : 'View all work on Google Scholar'} <ArrowUpRight size={16} /></a>
         </div>
+        <p className="publication-note source-note">{zh ? 'Jingchuan Chen 的论文记录：' : 'Jingchuan Chen’s publication record: '}<a href="https://scholar.google.com/citations?user=BCubDWQAAAAJ&hl=en" target="_blank" rel="noreferrer">Google Scholar</a>, <a href="https://orcid.org/0000-0002-5200-982X" target="_blank" rel="noreferrer">ORCID</a>{zh ? ` 及出版商元数据 · ${updatedMonth}。` : `, and publisher metadata · ${updatedMonth}.`}<br />{zh ? '仅统计期刊论文，不包括会议摘要及重复的预印本版本。按期刊发表日期倒序排列。每月通过 ORCID 与出版商元数据更新。' : 'Journal articles only; conference abstracts and duplicate preprint versions are excluded from the count. Ordered by journal publication date, newest first. Updated monthly from ORCID and publisher metadata.'}</p>
       </section>
 
       <section id="news" className="news">
-        <div className="section-heading"><p className="eyebrow">{zh ? '最新动态' : 'News & updates'}</p><h2>{zh ? '近期进展。' : 'Recent milestones.'}</h2></div>
+        <div className="section-heading"><p className="eyebrow">{zh ? '新闻 · 学术服务 · 动态' : 'NEWS & ACADEMIC SERVICE & updates'}</p><h2>{zh ? '近期进展。' : 'Recent milestones.'}</h2></div>
         <div className="news-list">
           {latestNews.map((item) => (
-            <div className="news-item" key={item.date + item.en}><time dateTime={item.date}>{item.displayDate}</time><p>{zh ? item.zh : item.en}</p>{item.link ? <a href={item.link} target="_blank" rel="noreferrer" aria-label="Read update"><ArrowUpRight size={18} /></a> : <span />}</div>
+            <NewsItem item={item} zh={zh} key={item.date + item.en} />
           ))}
           {earlierNews.length > 0 && <details className="earlier-news">
             <summary>{zh ? `查看更早动态（${earlierNews.length}）` : `View earlier news (${earlierNews.length})`} <span>+</span></summary>
             <div>
               {earlierNews.map((item) => (
-                <div className="news-item" key={item.date + item.en}><time dateTime={item.date}>{item.displayDate}</time><p>{zh ? item.zh : item.en}</p>{item.link ? <a href={item.link} target="_blank" rel="noreferrer" aria-label="Read update"><ArrowUpRight size={18} /></a> : <span />}</div>
+                <NewsItem item={item} zh={zh} key={item.date + item.en} />
               ))}
             </div>
           </details>}

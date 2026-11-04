@@ -3,10 +3,11 @@ name: Sync publications
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 14 1 1,4,7,10 *'
+    - cron: '0 14 1 * *'
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   update-publications:
@@ -19,6 +20,8 @@ jobs:
       - name: Fetch ORCID and Crossref metadata
         run: node scripts/sync-publications.mjs
       - name: Commit changed publication data
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           if git diff --quiet -- data/publications.json; then
             echo "No publication changes found."
@@ -29,3 +32,5 @@ jobs:
           git add data/publications.json
           git commit -m "Update publications from ORCID and Crossref"
           git push
+          # Bot pushes do not trigger another push workflow; explicitly rebuild Pages.
+          gh workflow run deploy-pages.yml --ref main

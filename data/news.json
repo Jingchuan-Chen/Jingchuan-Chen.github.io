@@ -4,27 +4,155 @@
     "displayDate": "28 JUL 2026",
     "en": "C-ICE preprint opened for discussion in EGUsphere.",
     "zh": "C-ICE 预印本在 EGUsphere 上线并开放讨论。",
-    "link": "https://doi.org/10.5194/egusphere-2026-3946"
+    "link": "https://doi.org/10.5194/egusphere-2026-3946",
+    "detailEn": "C-ICE preprint opened for discussion in EGUsphere.",
+    "detailZh": "C-ICE 预印本在 EGUsphere 上线并开放讨论。",
+    "image": "/research-04-cice.png",
+    "imageAltEn": "Schematic of the C-ICE experimental system",
+    "imageAltZh": "C-ICE 实验系统示意图"
   },
   {
     "date": "2026-01-01",
     "displayDate": "2026",
     "en": "Serving as an Early Career Convener for “Atmospheric Aerosols and Their Interactions with Clouds, Radiation, and Climate” at AGU26.",
     "zh": "担任 AGU26 “Atmospheric Aerosols and Their Interactions with Clouds, Radiation, and Climate” 分会的青年召集人。",
-    "link": null
+    "link": null,
+    "detailEn": "Serving as an Early Career Convener for “Atmospheric Aerosols and Their Interactions with Clouds, Radiation, and Climate” at AGU26.",
+    "detailZh": "担任 AGU26 “Atmospheric Aerosols and Their Interactions with Clouds, Radiation, and Climate” 分会的青年召集人。",
+    "image": null,
+    "imageAltEn": "",
+    "imageAltZh": ""
   },
   {
     "date": "2025-12-01",
     "displayDate": "DEC 2025",
-    "en": "Presented C-ICE at AGU25 in New Orleans.",
+    "en": "Presented C-ICE in an oral presentation at AGU25 in New Orleans.",
     "zh": "在新奥尔良 AGU25 年会上口头报告 C-ICE 研究。",
-    "link": null
+    "link": null,
+    "detailEn": "Chen, J. et al., “A Novel Cold-Stage System for Quantifying Impact-Initiated Contact Freezing of Ice Nucleating Particles.” American Geophysical Union Annual Meeting (AGU25), New Orleans, LA, 2025 (Oral).",
+    "detailZh": "Chen, J. 等：“A Novel Cold-Stage System for Quantifying Impact-Initiated Contact Freezing of Ice Nucleating Particles.” 2025 年美国地球物理联合会年会（AGU25），美国路易斯安那州新奥尔良，口头报告。",
+    "image": "/research-04-cice.png",
+    "imageAltEn": "Schematic of the C-ICE experimental system",
+    "imageAltZh": "C-ICE 实验系统示意图"
   },
   {
     "date": "2025-01-01",
     "displayDate": "JAN 2025",
     "en": "Joined Texas A&M University as a Postdoctoral Research Associate.",
     "zh": "加入德州农工大学大气科学系，任博士后研究员。",
-    "link": null
+    "link": null,
+    "detailEn": "Joined Texas A&M University as a Postdoctoral Research Associate.",
+    "detailZh": "加入德州农工大学大气科学系，任博士后研究员。",
+    "image": null,
+    "imageAltEn": "",
+    "imageAltZh": ""
+  },
+  {
+    "date": "2024-07-01",
+    "displayDate": "JUL 2024",
+    "en": "Completed my Ph.D. in Environmental Sciences at Peking University.",
+    "zh": "获北京大学环境科学博士学位。",
+    "detailEn": "Completed my Ph.D. in Environmental Sciences at Peking University, investigating the ice-nucleating properties of East Asian dust and their implications for cloud ice and climate.",
+    "detailZh": "在北京大学完成环境科学博士学业，研究东亚沙尘的冰核活性及其对云冰和气候的影响。",
+    "link": null,
+    "image": null,
+    "imageAltEn": "",
+    "imageAltZh": ""
+  },
+  {
+    "date": "2025-06-01",
+    "displayDate": "JUN 2025",
+    "en": "Visited Dr. Margaret Tolbert’s group at CU Boulder to develop EDB contact-freezing experiments.",
+    "zh": "访问科罗拉多大学博尔德分校 Margaret Tolbert 教授课题组，合作开发 EDB 接触冻结实验方法。",
+    "detailEn": "Collaborated with Dr. Margaret Tolbert’s group at the University of Colorado Boulder on electrodynamic balance (EDB) methods for contact-freezing experiments, including experimental development and initial sample measurements.",
+    "detailZh": "与科罗拉多大学博尔德分校 Margaret Tolbert 教授课题组合作，开展电动力天平（EDB）接触冻结实验方法开发及初步样品测试。",
+    "link": null,
+    "image": null,
+    "imageAltEn": "",
+    "imageAltZh": ""
+  },
+  {
+    "date": "2026-01-01",
+    "displayDate": "JAN 2026",
+    "en": "Presented C-ICE at the Department of Atmospheric Sciences ATMO Seminar.",
+    "zh": "在大气科学系 ATMO Seminar 报告 C-ICE 研究。",
+    "detailEn": "Presented the development and application of C-ICE for studying impact-initiated contact freezing at the Department of Atmospheric Sciences ATMO Seminar, Texas A&M University.",
+    "detailZh": "在德州农工大学大气科学系 ATMO Seminar 介绍 C-ICE 系统开发及其在撞击触发接触冻结研究中的应用。",
+    "link": null,
+    "image": "/research-04-cice.png",
+    "imageAltEn": "C-ICE experimental system",
+    "imageAltZh": "C-ICE 实验系统"
+  },
+  {
+    "date": "2026-06-01",
+    "displayDate": "JUN 2026",
+    "en": "Returned to CU Boulder for the second phase of EDB contact-freezing experiments.",
+    "zh": "再次访问科罗拉多大学博尔德分校，开展第二阶段 EDB 接触冻结实验。",
+    "detailEn": "Returned to Dr. Margaret Tolbert’s group to refine the EDB contact-freezing method and conduct the second phase of sample measurements and analysis, building a complete experimental dataset.",
+    "detailZh": "再次访问 Margaret Tolbert 教授课题组，改进 EDB 接触冻结实验方法，完成第二阶段样品分析测试，积累完整实验数据集。",
+    "link": null,
+    "image": null,
+    "imageAltEn": "",
+    "imageAltZh": ""
+  },
+  {
+    "date": "2026-09-01",
+    "displayDate": "SEP 2026",
+    "en": "Conducted CFDC laboratory experiments to characterize sample ice-nucleating activity.",
+    "zh": "开展 CFDC 实验室实验，表征样品的成冰活性。",
+    "detailEn": "Conducted laboratory measurements using a continuous-flow diffusion chamber (CFDC) to investigate the ice-nucleating activity of aerosol samples.",
+    "detailZh": "使用连续流扩散云室（CFDC）开展实验室测量，分析气溶胶样品的成冰活性。",
+    "link": null,
+    "image": null,
+    "imageAltEn": "",
+    "imageAltZh": ""
+  },
+  {
+    "date": "2026-10-01",
+    "displayDate": "OCT 2026",
+    "en": "Received an Early Career Researcher Travel Grant from AAAR.",
+    "zh": "获美国气溶胶研究协会（AAAR）青年研究人员差旅资助。",
+    "detailEn": "Received the Early Career Researcher Travel Grant from the American Association for Aerosol Research (AAAR).",
+    "detailZh": "获得美国气溶胶研究协会（American Association for Aerosol Research, AAAR）的 Early Career Researcher Travel Grant。",
+    "link": null,
+    "image": null,
+    "imageAltEn": "",
+    "imageAltZh": ""
+  },
+  {
+    "date": "2026-10-01",
+    "displayDate": "OCT 2026",
+    "en": "Presented our C-ICE research in a poster at AAAR.",
+    "zh": "在 AAAR 年会上以海报展示 C-ICE 研究。",
+    "detailEn": "C-ICE is my first research project since joining Dr. Sarah Brooks’ group at Texas A&M University. We developed and validated a new experimental approach for investigating impact-initiated contact freezing. I really enjoyed the poster session and the discussions. Thanks to Sarah and all our collaborators for their support!",
+    "detailZh": "C-ICE 是我加入德州农工大学 Sarah Brooks 教授课题组后的第一个研究项目。我们开发并验证了研究撞击触发接触冻结的新实验方法。很高兴在海报交流中与同行深入讨论，感谢 Sarah 和所有合作者的支持！",
+    "link": "https://lnkd.in/p/gN4JeuWY",
+    "image": "/research-04-cice.png",
+    "imageAltEn": "C-ICE experimental system",
+    "imageAltZh": "C-ICE 实验系统"
+  },
+  {
+    "date": "2026-10-01",
+    "displayDate": "OCT 2026",
+    "en": "Received the Sheldon K. Friedlander Award.",
+    "zh": "荣获 Sheldon K. Friedlander Award。",
+    "detailEn": "Honored to receive the Sheldon K. Friedlander Award. See the linked announcement for more details.",
+    "detailZh": "很荣幸获得 Sheldon K. Friedlander Award。具体内容见相关公告。",
+    "link": "https://lnkd.in/p/gEmWgcUj",
+    "image": null,
+    "imageAltEn": "",
+    "imageAltZh": ""
+  },
+  {
+    "date": "2026-11-01",
+    "displayDate": "ONGOING",
+    "en": "Peer reviewer for journals including ES&T, JGR: Atmospheres, ACP, and AMT.",
+    "zh": "持续担任 ES&T、JGR: Atmospheres、ACP、AMT 等期刊审稿人。",
+    "detailEn": "Peer reviewer for Environmental Science & Technology; Journal of Geophysical Research: Atmospheres; Atmospheric Chemistry and Physics; Atmospheric Measurement Techniques; Atmospheric Environment; Atmospheric Research; ACS Omega; Environmental Science: Processes & Impacts; and Environmental Science: Atmospheres.",
+    "detailZh": "担任以下期刊审稿人：Environmental Science & Technology；Journal of Geophysical Research: Atmospheres；Atmospheric Chemistry and Physics；Atmospheric Measurement Techniques；Atmospheric Environment；Atmospheric Research；ACS Omega；Environmental Science: Processes & Impacts；Environmental Science: Atmospheres。",
+    "link": null,
+    "image": null,
+    "imageAltEn": "",
+    "imageAltZh": ""
   }
 ]

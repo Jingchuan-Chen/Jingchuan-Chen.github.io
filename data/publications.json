@@ -36,20 +36,7 @@
   "all": [
     {
       "year": "2026",
-      "title": "Cold-stage system for Impact-initiated Contact freezing Experiments (C-ICE)",
-      "journal": "EGUsphere preprint",
-      "doi": "10.5194/egusphere-2026-3946",
-      "authors": [
-        "Jingchuan Chen",
-        "Upasna B. Rai",
-        "Kyle A. McMillan",
-        "Ryan D. Davis",
-        "Margaret A. Tolbert",
-        "Sarah D. Brooks"
-      ]
-    },
-    {
-      "year": "2026",
+      "publicationDate": "2026-08-01",
       "title": "Effects of the Biosurfactant Rhamnolipid on the hygroscopicity and cloud condensation nuclei activity (CCN) of ammonium sulfate aerosols",
       "journal": "Atmospheric Research",
       "doi": "10.1016/j.atmosres.2026.108950",
@@ -73,8 +60,9 @@
     },
     {
       "year": "2026",
+      "publicationDate": "2026-03-11",
       "title": "Relative Humidity Constrains the Saturated Oxidation Capacity of Sulfate Formation",
-      "journal": "Environmental Science &amp; Technology Letters",
+      "journal": "Environmental Science & Technology Letters",
       "doi": "10.1021/acs.estlett.6c00077",
       "authors": [
         "Taomou Zong",
@@ -115,6 +103,7 @@
     },
     {
       "year": "2024",
+      "publicationDate": "2024-09-13",
       "title": "Decreased dust particles amplify the cloud cooling effect by regulating cloud ice formation over the Tibetan Plateau",
       "journal": "Science Advances",
       "doi": "10.1126/sciadv.ado0885",
@@ -137,8 +126,9 @@
     },
     {
       "year": "2024",
+      "publicationDate": "2024-09-13",
       "title": "Observational Evidence of Brown Carbon Photobleaching in Urban Atmosphere at Molecular Level",
-      "journal": "Environmental Science &amp; Technology Letters",
+      "journal": "Environmental Science & Technology Letters",
       "doi": "10.1021/acs.estlett.4c00647",
       "authors": [
         "Yanting Qiu",
@@ -158,6 +148,7 @@
     },
     {
       "year": "2024",
+      "publicationDate": "2024-02-26",
       "title": "Particle phase state and aerosol liquid water greatly impact secondary aerosol formation: insights into phase transition and its role in haze events",
       "journal": "Atmospheric Chemistry and Physics",
       "doi": "10.5194/acp-24-2399-2024",
@@ -174,6 +165,7 @@
     },
     {
       "year": "2023",
+      "publicationDate": "2023-05-01",
       "title": "Effects of heterogeneous reaction with NO2 on ice nucleation activities of feldspar and Arizona Test Dust",
       "journal": "Journal of Environmental Sciences",
       "doi": "10.1016/j.jes.2022.04.034",
@@ -191,28 +183,7 @@
     },
     {
       "year": "2023",
-      "title": "Observational evidence for the non-suppression effect of atmospheric chemical modification on the ice nucleation activity of East Asian dust",
-      "journal": "Science of The Total Environment",
-      "doi": "10.1016/j.scitotenv.2022.160708",
-      "authors": [
-        "Jingchuan Chen",
-        "Zhijun Wu",
-        "Xiangxinyue Meng",
-        "Cuiqi Zhang",
-        "Jie Chen",
-        "Yanting Qiu",
-        "Li Chen",
-        "Xin Fang",
-        "Yuanyuan Wang",
-        "Yinxiao Zhang",
-        "Shiyi Chen",
-        "Jian Gao",
-        "Weijun Li",
-        "Min Hu"
-      ]
-    },
-    {
-      "year": "2023",
+      "publicationDate": "2023-05-01",
       "title": "Secondary aerosol formation drives atmospheric particulate matter pollution over megacities (Beijing and Seoul) in East Asia",
       "journal": "Atmospheric Environment",
       "doi": "10.1016/j.atmosenv.2023.119702",
@@ -236,7 +207,53 @@
       ]
     },
     {
+      "year": "2023",
+      "publicationDate": "2023-02-01",
+      "title": "Observational evidence for the non-suppression effect of atmospheric chemical modification on the ice nucleation activity of East Asian dust",
+      "journal": "Science of The Total Environment",
+      "doi": "10.1016/j.scitotenv.2022.160708",
+      "authors": [
+        "Jingchuan Chen",
+        "Zhijun Wu",
+        "Xiangxinyue Meng",
+        "Cuiqi Zhang",
+        "Jie Chen",
+        "Yanting Qiu",
+        "Li Chen",
+        "Xin Fang",
+        "Yuanyuan Wang",
+        "Yinxiao Zhang",
+        "Shiyi Chen",
+        "Jian Gao",
+        "Weijun Li",
+        "Min Hu"
+      ]
+    },
+    {
       "year": "2022",
+      "publicationDate": "2022-06-10",
+      "title": "Ice-nucleating particles from multiple aerosol sources in the urban environment of Beijing under mixed-phase cloud conditions",
+      "journal": "Atmospheric Chemistry and Physics",
+      "doi": "10.5194/acp-22-7539-2022",
+      "authors": [
+        "Cuiqi Zhang",
+        "Zhijun Wu",
+        "Jingchuan Chen",
+        "Jie Chen",
+        "Lizi Tang",
+        "Wenfei Zhu",
+        "Xiangyu Pei",
+        "Shiyi Chen",
+        "Ping Tian",
+        "Song Guo",
+        "Limin Zeng",
+        "Min Hu",
+        "Zamin A. Kanji"
+      ]
+    },
+    {
+      "year": "2022",
+      "publicationDate": "2022-02-01",
       "title": "Chemical characteristics and sources of organic aerosols across the Taiwan Strait",
       "journal": "Atmospheric Pollution Research",
       "doi": "10.1016/j.apr.2021.101312",
@@ -268,28 +285,35 @@
       ]
     },
     {
-      "year": "2022",
-      "title": "Ice-nucleating particles from multiple aerosol sources in the urban environment of Beijing under mixed-phase cloud conditions",
-      "journal": "Atmospheric Chemistry and Physics",
-      "doi": "10.5194/acp-22-7539-2022",
+      "year": "2021",
+      "publicationDate": "2021-10-01",
+      "title": "The particle phase state during the biomass burning events",
+      "journal": "Science of The Total Environment",
+      "doi": "10.1016/j.scitotenv.2021.148035",
       "authors": [
-        "Cuiqi Zhang",
+        "Yuechen Liu",
+        "Xiangxinyue Meng",
         "Zhijun Wu",
-        "Jingchuan Chen",
+        "Dandan Huang",
+        "Hongli Wang",
         "Jie Chen",
-        "Lizi Tang",
-        "Wenfei Zhu",
-        "Xiangyu Pei",
+        "Jingchuan Chen",
+        "Taomou Zong",
+        "Xin Fang",
+        "Tianyi Tan",
+        "Gang Zhao",
         "Shiyi Chen",
-        "Ping Tian",
+        "Liwu Zeng",
         "Song Guo",
+        "Xiaofeng Huang",
+        "Lingyan He",
         "Limin Zeng",
-        "Min Hu",
-        "Zamin A. Kanji"
+        "Min Hu"
       ]
     },
     {
       "year": "2021",
+      "publicationDate": "2021-07-22",
       "title": "Atmospheric Humic‐Like Substances (HULIS) Act as Ice Active Entities",
       "journal": "Geophysical Research Letters",
       "doi": "10.1029/2021gl092443",
@@ -316,39 +340,7 @@
     },
     {
       "year": "2021",
-      "title": "Ice Nucleating Particles in the Atmosphere—Progress and Challenges",
-      "journal": "Chinese Journal of Atmospheric Sciences",
-      "doi": "10.3878/j.issn.1006-9895.2010.20121",
-      "authors": [
-        "Zhijun Wu",
-        "Jie Chen",
-        "Jingchuan Chen",
-        "Wenjun Gu",
-        "Mingjin Tang",
-        "Dianping Ding",
-        "Yan Yin",
-        "Min Hu"
-      ]
-    },
-    {
-      "year": "2021",
-      "title": "Ice‐Nucleating Particle Concentrations and Sources in Rainwater Over the Third Pole, Tibetan Plateau",
-      "journal": "Journal of Geophysical Research: Atmospheres",
-      "doi": "10.1029/2020jd033864",
-      "authors": [
-        "J. Chen",
-        "Z. J. Wu",
-        "G. M. Wu",
-        "X. D. Gong",
-        "F. Wang",
-        "Jingchuan Chen",
-        "G. L. Shi",
-        "M. Hu",
-        "Z. Y. Cong"
-      ]
-    },
-    {
-      "year": "2021",
+      "publicationDate": "2021-07-06",
       "title": "Impact of aerosol–radiation interaction on new particle formation",
       "journal": "Atmospheric Chemistry and Physics",
       "doi": "10.5194/acp-21-9995-2021",
@@ -368,6 +360,25 @@
     },
     {
       "year": "2021",
+      "publicationDate": "2021-04-29",
+      "title": "Ice‐Nucleating Particle Concentrations and Sources in Rainwater Over the Third Pole, Tibetan Plateau",
+      "journal": "Journal of Geophysical Research: Atmospheres",
+      "doi": "10.1029/2020jd033864",
+      "authors": [
+        "J. Chen",
+        "Z. J. Wu",
+        "G. M. Wu",
+        "X. D. Gong",
+        "F. Wang",
+        "Jingchuan Chen",
+        "G. L. Shi",
+        "M. Hu",
+        "Z. Y. Cong"
+      ]
+    },
+    {
+      "year": "2021",
+      "publicationDate": "2021-03-08",
       "title": "Size-resolved atmospheric ice-nucleating  particles during East Asian dust events",
       "journal": "Atmospheric Chemistry and Physics",
       "doi": "10.5194/acp-21-3491-2021",
@@ -383,32 +394,23 @@
     },
     {
       "year": "2021",
-      "title": "The particle phase state during the biomass burning events",
-      "journal": "Science of The Total Environment",
-      "doi": "10.1016/j.scitotenv.2021.148035",
+      "title": "Ice Nucleating Particles in the Atmosphere—Progress and Challenges",
+      "journal": "Chinese Journal of Atmospheric Sciences",
+      "doi": "10.3878/j.issn.1006-9895.2010.20121",
       "authors": [
-        "Yuechen Liu",
-        "Xiangxinyue Meng",
         "Zhijun Wu",
-        "Dandan Huang",
-        "Hongli Wang",
         "Jie Chen",
         "Jingchuan Chen",
-        "Taomou Zong",
-        "Xin Fang",
-        "Tianyi Tan",
-        "Gang Zhao",
-        "Shiyi Chen",
-        "Liwu Zeng",
-        "Song Guo",
-        "Xiaofeng Huang",
-        "Lingyan He",
-        "Limin Zeng",
+        "Wenjun Gu",
+        "Mingjin Tang",
+        "Dianping Ding",
+        "Yan Yin",
         "Min Hu"
       ]
     },
     {
       "year": "2018",
+      "publicationDate": "2018-09-17",
       "title": "Development, Characterization, and Validation of a Cold Stage-Based Ice Nucleation Array (PKU-INA)",
       "journal": "Atmosphere",
       "doi": "10.3390/atmos9090357",
@@ -422,5 +424,23 @@
         "Zhijun Wu"
       ]
     }
-  ]
+  ],
+  "underReview": [
+    {
+      "year": "2026",
+      "title": "Cold-stage system for Impact-initiated Contact freezing Experiments (C-ICE)",
+      "journal": "EGUsphere preprint",
+      "doi": "10.5194/egusphere-2026-3946",
+      "authors": [
+        "Jingchuan Chen",
+        "Upasna B. Rai",
+        "Kyle A. McMillan",
+        "Ryan D. Davis",
+        "Margaret A. Tolbert",
+        "Sarah D. Brooks"
+      ],
+      "status": "Under review · public discussion preprint"
+    }
+  ],
+  "updatedAt": "2026-11-04"
 }
