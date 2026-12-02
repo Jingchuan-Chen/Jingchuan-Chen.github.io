@@ -36,6 +36,57 @@
   "all": [
     {
       "year": "2026",
+      "publicationDate": "2026-09-01",
+      "title": "Simulation of contrasting impacts of dust ice-nucleating particles on the evolution and radiative effects of mixed-phase and ice clouds",
+      "journal": "Atmospheric Chemistry and Physics",
+      "doi": "10.5194/acp-26-12329-2026",
+      "authors": [
+        "Hua Zhang",
+        "Shuxiao Wang",
+        "Xi Zhao",
+        "Zhijun Wu",
+        "Yan Yin",
+        "Siyu Chen",
+        "Dantong Liu",
+        "Jingchuan Chen",
+        "Hui Jiang",
+        "Jiewen Shen",
+        "Da Gao",
+        "Dejia Yin",
+        "Yicong He",
+        "Zeqi Li",
+        "Shengyue Li",
+        "Zhaoxin Dong",
+        "Manish Shrivastava",
+        "Jonathan H. Jiang",
+        "Muyan Peng",
+        "Bin Zhao"
+      ]
+    },
+    {
+      "year": "2026",
+      "publicationDate": "2026-08-19",
+      "title": "Measurement report: Dust Transport and Local Anthropogenic Emissions Differently Shape Atmospheric Ice-Nucleating Particles in an Industrial Urban Atmosphere",
+      "journal": "Atmospheric Chemistry and Physics",
+      "doi": "10.5194/acp-26-11771-2026",
+      "authors": [
+        "Jiawei Yang",
+        "Jingchuan Chen",
+        "Jie Chen",
+        "Zeyu Feng",
+        "Wenxu Fang",
+        "Yanting Qiu",
+        "Junrui Wang",
+        "Ruiqi Man",
+        "Taomou Zong",
+        "Yuechen Liu",
+        "Zhijun Wu",
+        "Ning Tang",
+        "Min Hu"
+      ]
+    },
+    {
+      "year": "2026",
       "publicationDate": "2026-08-01",
       "title": "Effects of the Biosurfactant Rhamnolipid on the hygroscopicity and cloud condensation nuclei activity (CCN) of ammonium sulfate aerosols",
       "journal": "Atmospheric Research",
@@ -442,5 +493,5 @@
       "status": "Under review · public discussion preprint"
     }
   ],
-  "updatedAt": "2026-11-04"
+  "updatedAt": "2026-12-02"
 }
